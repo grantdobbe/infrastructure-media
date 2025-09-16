@@ -7,14 +7,17 @@ services:
     
     deploy:
       resources:
+        limits:
+          cpus: '4.0'
+          memory: 16G
         reservations:
+          cpus: '1.0'
+          memory: 2G
           devices:
           - driver: nvidia
             count: all
             capabilities: [gpu]
-          cpus: '4.0'
-          memory: 16g
-
+          
     environment:
       - PUID=568
       - PGID=568
