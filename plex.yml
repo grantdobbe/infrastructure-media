@@ -20,7 +20,7 @@ services:
       - PUID=568
       - PGID=568
       - TZ="America/Los_Angeles"
-      - PLEX_CLAIM="claim-ETuMHZ4kTP3Pp7FwZ_sd"
+      - PLEX_CLAIM="claim-6MzUjPHkJk4zW-f4dsVz"
       - HOSTNAME="HackerHausPlex"
       - NVIDIA_VISIBLE_DEVICES=all
       - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
