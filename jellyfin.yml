@@ -1,0 +1,30 @@
+---
+services:
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:latest
+    container_name: jellyfin
+
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 16G
+        reservations:
+          devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+            
+    environment:
+      - PUID=568
+      - PGID=568
+      - TZ=Etc/UTC
+    volumes:
+      - /mnt/warehouse/app-configs/jellyfin:/config
+      - /mnt/warehouse/media:/data/
+    ports:
+      - 8096:8096
+      - 8920:8920 
+      - 7359:7359/udp 
+      - 1900:1900/udp
+    restart: unless-stopped
