@@ -7,24 +7,34 @@ services:
     deploy:
       resources:
         limits:
-          cpus: '4.0'
+          cpus: "4.0"
           memory: 16G
         reservations:
           devices:
-          - driver: nvidia
-            count: all
-            capabilities: [gpu]
-            
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    runtime: nvidia
     environment:
       - PUID=568
       - PGID=568
-      - TZ=Etc/UTC
+      - TZ="America/Los_Angeles"
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - NVIDIA_VISIBLE_DEVICES=all
     volumes:
       - /mnt/warehouse/app-configs/jellyfin:/config
       - /mnt/warehouse/media:/data/
     ports:
       - 8096:8096
-      - 8920:8920 
-      - 7359:7359/udp 
-      - 1900:1900/udp
+      - 8920:8920 #optional
+      - 7359:7359/udp #optional
+      - 1900:1900/udp #optional
     restart: unless-stopped
+    
+  cloudflared:
+    image: cloudflare/cloudflared:2025.2.0
+    restart: unless-stopped
+    volumes:
+      - /mnt/warehouse/app-configs/cloudflared/cloudflared-config.yml:/cloudflared-config.yml
+      - /mnt/warehouse/app-configs/cloudflared/cloudflared-credentials.json:/cloudflared-credentials.json
+    command: tunnel --no-autoupdate --config=/cloudflared-config.yml run
