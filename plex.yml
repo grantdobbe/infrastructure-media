@@ -1,3 +1,6 @@
+---
+name: plex
+
 services:
   plex:
     image: lscr.io/linuxserver/plex:latest
