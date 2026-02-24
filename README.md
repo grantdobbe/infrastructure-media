@@ -1,3 +1,15 @@
-# Plex
+# Plex Media Server
 
-This contains the infrastructure for running Plex. I've moved it to its own repository in case I want to set up any supporting systems in future.
+Primary media streaming and library management.
+
+## Hardware & Environment
+- **Host:** HPE ProLiant ML110 (TrueNAS SCALE)
+- **Configuration Root:** `/mnt/warehouse/app-configs/plex/`
+
+## Deployment & Management
+- **Komodo/Periphery:** Deployed via Komodo to the TrueNAS periphery agent.
+
+## Service Catalog
+- **[Plex](plex.yml):** Media server with library management.
+- **[Jellyfin](jellyfin.yml):** FOSS media server alternative.
+- **[Watchstate](watchstate.yml):** Syncing watch history between media servers.
