@@ -5,18 +5,6 @@ services:
   jellyfin:
     image: lscr.io/linuxserver/jellyfin:latest
     container_name: jellyfin
-
-    deploy:
-      resources:
-        limits:
-          cpus: "4.0"
-          memory: 16G
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
-    runtime: nvidia
     environment:
       - PUID=568
       - PGID=568
@@ -32,8 +20,14 @@ services:
       - 7359:7359/udp #optional
       - 1900:1900/udp #optional
     restart: unless-stopped
-
-  cloudflared:
-    image: cloudflare/cloudflared:latest
-    restart: unless-stopped
-    command: tunnel --no-autoupdate run --token eyJhIjoiZDA2YzA0ZjE1NDg1NDc1YjU1ZjdhNDVkYWJlMzQ2N2UiLCJ0IjoiODBlMmJkZjctNGQxOS00ZmQzLWJlMWUtOGI3ZTJhN2I2MzgzIiwicyI6Ik5qbGlZemhtWkRJdFpEaGtaaTAwTmpoakxUazFNRGd0Wm1GaVpUVmxNVFJtTm1ReSJ9
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 16G
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    runtime: nvidia
