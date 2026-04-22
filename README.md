@@ -1,6 +1,6 @@
-# Plex Media Server
+# Media Servers
 
-Primary media streaming and library management.
+Media streaming and library management.
 
 ## Hardware & Environment
 
